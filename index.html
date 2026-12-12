@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calco</title>
+<meta name="claude:search" content="Calco es una app web para calcar dibujos en papel: eliges una foto de tu galería o una plantilla y la pones semitransparente sobre la cámara del celular o sobre una pantalla blanca para repasarla con lápiz. Tiene control de opacidad, gestos para mover, hacer zoom y girar, filtros de boceto y contorno, cuadrícula, voltear y bloqueo. Se parece a las apps de dibujo AR y de proyector de dibujo para papel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#141418);--ink:light-dark(#1c1b20,#f3efe6);--soft:light-dark(#5b5862,#b8b3aa);--card:light-dark(#fff,#1f1f25);--line:light-dark(#efe5cf,#2f2f37);--yel:light-dark(#ffc21a,#f2b705);--gr:#1c1b20;--red:#ff4a3d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;line-height:1.05;margin:0;font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hide{display:none!important}
+.in{max-width:1080px;margin:0 auto}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="home">
+<style>
+.band{background:var(--yel);color:var(--gr);padding:calc(16px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 28px max(18px,env(safe-area-inset-left))}
+.brand{display:flex;align-items:center;gap:8px;font:700 24px/1 Fredoka,Nunito,sans-serif}
+.brand svg{width:28px;height:28px}
+.hero{display:grid;gap:14px;margin-top:18px}
+@media(min-width:760px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:36px}}
+.hero h1{font-size:clamp(34px,8.5vw,52px)}
+.hero p{font-size:17px;margin:12px 0 0;max-width:36ch}
+.art{display:block;width:100%;height:auto;max-height:42vh}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.big{min-height:56px;padding:0 24px;border-radius:999px;background:var(--gr);color:#fff;font-weight:800;font-size:17px;display:inline-flex;align-items:center;gap:10px;box-shadow:0 4px 0 rgba(0,0,0,.28);cursor:pointer}
+.big:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.ghost{min-height:56px;padding:0 20px;border-radius:999px;border:2px solid var(--gr);font-weight:800}
+.big svg{width:22px;height:22px}
+</style>
+<header class="band">
+ <div class="in">
+  <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.8L16 4.4a2 2 0 0 1 2.8 0l.8.8a2 2 0 0 1 0 2.8L8.8 18.8z"/><path d="M14 6.8l3.2 3.2"/></svg>Calco</div>
+  <div class="hero">
+   <div>
+    <h1>Calca cualquier foto en papel</h1>
+    <p>Elige una imagen de tu galería, ponla encima de la cámara con transparencia y repásala con tu lápiz.</p>
+    <div class="cta">
+     <label class="big" for="file" id="pick" tabindex="0" role="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>Elegir foto de la galería</label>
+     <button class="ghost" id="seeTpl">Ver plantillas</button>
+    </div>
+   </div>
+   <svg class="art" viewBox="0 52 420 236" role="img" aria-label="Celular apoyado sobre un vaso, con la cámara apuntando a una hoja donde un lápiz calca una flor">
+    <polygon points="70,200 360,200 410,282 20,282" fill="#fff" stroke="#1c1b20" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="236,116 256,116 332,262 150,262" fill="#fff" opacity=".55"/>
+    <g fill="none" stroke="#ff4a3d" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round">
+     <ellipse cx="240" cy="214" rx="7" ry="8"/><ellipse cx="240" cy="242" rx="7" ry="8"/><ellipse cx="222" cy="228" rx="10" ry="5"/><ellipse cx="258" cy="228" rx="10" ry="5"/><path d="M240 251q-5 10 0 22"/>
+    </g>
+    <g fill="none" stroke="#1c1b20" stroke-width="3" stroke-linecap="round">
+     <circle cx="240" cy="228" r="6"/><ellipse cx="240" cy="214" rx="7" ry="8"/><ellipse cx="222" cy="228" rx="10" ry="5"/><path d="M233 242a7 8 0 0 1 7-8"/>
+    </g>
+    <polygon points="120,118 178,118 171,214 127,214" fill="#fff" fill-opacity=".6" stroke="#1c1b20" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M130 140h38" stroke="#1c1b20" stroke-width="2" opacity=".35"/>
+    <polygon points="70,62 290,62 330,116 110,116" fill="#1c1b20" stroke="#1c1b20" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="84,68 280,68 314,110 118,110" fill="#fff"/>
+    <g fill="none" stroke="#ff4a3d" stroke-width="2.5"><circle cx="200" cy="89" r="5"/><ellipse cx="200" cy="79" rx="5" ry="5"/><ellipse cx="200" cy="99" rx="5" ry="5"/><ellipse cx="187" cy="89" rx="7" ry="4"/><ellipse cx="213" cy="89" rx="7" ry="4"/></g>
+    <g transform="translate(262 232) rotate(-40)" stroke="#1c1b20" stroke-width="3" stroke-linejoin="round">
+     <polygon points="0,0 24,-8 24,8" fill="#f2c892"/><polygon points="0,0 8,-2.7 8,2.7" fill="#1c1b20"/>
+     <rect x="24" y="-8" width="110" height="16" fill="#ff4a3d"/><rect x="134" y="-8" width="12" height="16" fill="#d4d4d4"/><rect x="146" y="-8" width="16" height="16" rx="3" fill="#ffa3b4"/>
+    </g>
+   </svg>
+  </div>
+ </div>
+</header>
+<input type="file" id="file" accept="image/*" class="vh" tabindex="-1">
+
+<style>
+.sec{padding:28px max(18px,env(safe-area-inset-right)) 8px max(18px,env(safe-area-inset-left))}
+.sec h2{font-size:28px;margin-bottom:6px}
+.sub{color:var(--soft);margin:0 0 16px}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.link{color:var(--red);font-weight:800;min-height:44px}
+.note{padding:14px 16px;border-radius:16px;background:light-dark(#ffe3df,#3a1d1b);font-size:15px;line-height:1.45;margin:0}
+.note b{color:var(--red)}
+.rec{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.rec button{flex:none;width:104px;aspect-ratio:1;border-radius:16px;overflow:hidden;border:2px solid var(--line);background:#fff;scroll-snap-align:start}
+.rec img{width:100%;height:100%;object-fit:cover;display:block}
+.tpl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-bottom:28px}
+@media(min-width:760px){.tpl{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tpl button{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:10px 10px 12px;font-weight:800;display:grid;gap:8px;text-align:center}
+.tpl canvas{width:100%;aspect-ratio:1;background:#fff;border-radius:14px;display:block}
+.tpl button:active,.rec button:active{transform:scale(.97)}
+</style>
+<section class="sec hide" id="camnote"><div class="in"><p class="note"><b>La cámara no se puede usar dentro de Claude.</b> El navegador la bloquea en esta vista, así que aquí funciona el modo papel: hoja encima de la pantalla. El modo cámara se activa solo cuando abres la app publicada en tu propia página web con https.</p></div></section>
+<section class="sec hide" id="recSec"><div class="in">
+ <div class="hd"><h2>Recientes</h2><button class="link" id="clearRec">Borrar</button></div>
+ <p class="sub">Las últimas fotos que elegiste, guardadas solo en este celular.</p>
+ <div class="rec" id="rec"></div>
+</div></section>
+<section class="sec" id="tplSec"><div class="in">
+ <h2>Plantillas para practicar</h2>
+ <p class="sub">Dibujos de líneas listos para calcar mientras eliges tu foto.</p>
+ <div class="tpl" id="tpl"></div>
+</div></section>
+
+<section class="how">
+<style>
+.how{background:var(--gr);color:#f3efe6;padding:34px max(18px,env(safe-area-inset-right)) calc(34px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+.how h2{font-size:28px;margin-bottom:18px}
+.cols{display:grid;gap:16px}
+@media(min-width:760px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.how article{background:#2a2930;border-radius:20px;padding:18px 18px 6px}
+.how h3{font-size:22px;color:#ffc21a;margin-bottom:10px}
+.how ul{margin:0;padding-left:20px}
+.how li{margin-bottom:10px}
+.how .foot{margin:20px 0 0;color:#c9c4bb;font-size:15px}
+</style>
+<div class="in">
+ <h2>Dos formas de calcar</h2>
+ <div class="cols">
+  <article><h3>Con la cámara</h3><ul>
+   <li>Acuesta el celular sobre un vaso o una caja, a unos 20–30 cm de la hoja, con la cámara trasera hacia abajo.</li>
+   <li>Baja la opacidad hasta ver la imagen y tu hoja al mismo tiempo.</li>
+   <li>Arrastra, pellizca y gira con los dedos para acomodarla; luego toca Bloquear.</li>
+   <li>Mira la pantalla y dibuja sobre el papel siguiendo las líneas.</li>
+  </ul></article>
+  <article><h3>Con papel encima</h3><ul>
+   <li>Sube el brillo de la pantalla al máximo.</li>
+   <li>Acomoda la imagen y toca Ocultar: se esconden los botones y la imagen queda fija.</li>
+   <li>Pon una hoja delgada, como bond o albanene, sobre la pantalla y repasa las líneas.</li>
+   <li>Quita el bloqueo automático del celular para que la pantalla no se apague.</li>
+  </ul></article>
+ </div>
+ <p class="foot">Consejo: el filtro Contorno convierte una foto en líneas limpias, ideales para calcar retratos, mascotas y paisajes.</p>
+</div>
+</section>
+</main>
+
+<section id="trace" class="hide" aria-label="Pantalla para calcar">
+<style>
+#trace{position:fixed;inset:0;background:#000;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;z-index:5}
+#trace[data-mode=paper]{background:#fff}
+#vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#trace[data-mode=paper] #vid{display:none}
+#stage{position:absolute;inset:0;touch-action:none;cursor:grab}
+#stage.locked{cursor:default}
+#layer{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform}
+#cv{width:100%;height:100%;display:block}
+#grid{position:absolute;inset:0;pointer-events:none}
+.glass{background:rgba(22,22,27,.76);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff}
+#tbar{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left));pointer-events:none}
+#tbar>*{pointer-events:auto}
+.pill{min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:15px}
+#back{padding:0;width:44px;font-size:28px;line-height:1}
+.seg{display:flex;padding:4px;border-radius:999px;gap:2px}
+.seg button{min-height:38px;padding:0 13px;border-radius:999px;font-weight:800;font-size:14px}
+.seg button[aria-pressed=true]{background:#ffc21a;color:#1c1b20}
+#tip{position:absolute;left:12px;right:12px;top:calc(68px + env(safe-area-inset-top));max-width:520px;margin:0 auto;border-radius:18px;padding:12px 46px 12px 14px;font-size:15px;line-height:1.4}
+#tipx{position:absolute;right:2px;top:2px;width:44px;height:44px;font-size:24px}
+#bbar{position:absolute;left:0;right:0;bottom:0;padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));border-radius:22px 22px 0 0}
+#bbar .wrap{max-width:640px;margin:0 auto}
+.row{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:700;font-size:15px}
+.row input[type=range]{flex:1;accent-color:#ffc21a;height:32px;margin:0}
+.row output{width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-top:2px}
+.tools::-webkit-scrollbar{display:none}
+.tools button{flex:1 0 56px;display:grid;justify-items:center;gap:2px;padding:7px 2px;border-radius:14px;font-size:11.5px;white-space:nowrap;font-weight:700;min-height:56px}
+.tools svg{width:24px;height:24px}
+.tools button[aria-pressed=true]{background:#ffc21a;color:#1c1b20}
+.panel{padding:4px 0 8px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:4px}
+.panel .seg{background:rgba(255,255,255,.1)}
+.panel .seg button{flex:1}
+.sws{display:flex;gap:8px;margin-left:auto}
+.sw{width:40px;height:40px;border-radius:50%;border:3px solid rgba(255,255,255,.35)}
+.sw[aria-pressed=true]{border-color:#ffc21a;box-shadow:0 0 0 2px #1c1b20 inset}
+#showui{position:absolute;right:max(12px,env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));overflow:hidden;opacity:.7;font-size:13px}
+#showui i{position:absolute;left:0;bottom:0;height:4px;width:0;background:#ffc21a}
+#showui.hold i{width:100%;transition:width .65s linear}
+#trace:not(.clean) #showui,#trace.clean #tbar,#trace.clean #bbar,#trace.clean #tip{display:none}
+#busy{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 22px;border-radius:16px;font-weight:800}
+</style>
+<video id="vid" playsinline muted autoplay></video>
+<div id="stage"><div id="layer"><canvas id="cv" width="10" height="10"></canvas><div id="grid" class="hide"></div></div></div>
+<header id="tbar">
+ <button id="back" class="pill glass" aria-label="Volver al inicio">‹</button>
+ <div id="modes" class="seg glass" role="group" aria-label="Modo"><button data-m="cam" aria-pressed="false">Cámara</button><button data-m="paper" aria-pressed="false">Papel</button></div>
+ <span id="paperOnly" class="pill glass hide">Modo papel</span>
+ <button id="hideui" class="pill glass">Ocultar</button>
+</header>
+<div id="tip" class="glass" role="status"><span id="tipt"></span><button id="tipx" aria-label="Cerrar consejo">×</button></div>
+<footer id="bbar" class="glass"><div class="wrap">
+ <div id="fpanel" class="panel hide">
+  <div class="seg" id="fseg" role="group" aria-label="Filtro"><button data-f="foto" aria-pressed="true">Foto</button><button data-f="boceto" aria-pressed="false">Boceto</button><button data-f="contorno" aria-pressed="false">Contorno</button></div>
+  <label class="row" id="detrow">Detalle<input id="det" type="range" min="0" max="100" step="1" value="50"></label>
+  <div class="row" id="colrow">Color de líneas<span class="sws"><button class="sw" data-c="#1c1b20" style="background:#1c1b20" aria-label="Negro"></button><button class="sw" data-c="#ff2d2d" style="background:#ff2d2d" aria-label="Rojo"></button><button class="sw" data-c="#1f6bff" style="background:#1f6bff" aria-label="Azul"></button></span></div>
+ </div>
+ <label class="row">Opacidad<input id="op" type="range" min="5" max="100" step="1" value="50"><output id="opv">50%</output></label>
+ <div class="tools" id="tools"></div>
+</div></footer>
+<button id="showui" class="pill glass" aria-label="Mantén presionado para mostrar los controles">Mantén para mostrar<i></i></button>
+<div id="busy" class="glass hide">Procesando…</div>
+</section>
+
+<div id="toast" class="hide" role="status"></div>
+<style>#toast{position:fixed;left:50%;bottom:calc(210px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:min(92vw,440px);background:#1c1b20;color:#fff;padding:12px 16px;border-radius:14px;font-weight:700;font-size:15px;z-index:20;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.3)}</style>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const home=$('#home'),trace=$('#trace'),vid=$('#vid'),stage=$('#stage'),layer=$('#layer'),cv=$('#cv'),grid=$('#grid'),busy=$('#busy');
+const ctx=cv.getContext('2d');
+const store={get(k,d){try{const v=localStorage.getItem('calco.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('calco.'+k,JSON.stringify(v));return true}catch(e){return false}}};
+let framed=true;try{framed=window.self!==window.top}catch(e){}
+const camOK=!framed&&window.isSecureContext&&!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+const pref=store.get('pref',{})||{};
+const st={x:0,y:0,s:1,r:0,fx:1,w:100,h:100,mode:camOK?'cam':'paper',op:Object.assign({cam:.5,paper:1},pref.op||{}),filter:'foto',detail:typeof pref.detail==='number'?pref.detail:50,color:pref.color||'#1c1b20',grid:false,lock:false};
+const savePref=()=>store.set('pref',{op:st.op,detail:st.detail,color:st.color});
+let src=null,cache={},stream=null,torch=false,wake=null;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+const I={
+filtro:'<path d="M5 19 16 8"/><path d="m14 6 4 4"/><path d="M17 2v3M15.5 3.5h3M21 9v3M19.5 10.5h3M6 4v3M4.5 5.5h3"/>',
+voltear:'<path d="M12 3v18"/><path d="M9 7 3 17h6z"/><path d="m15 7 6 10h-6z"/>',
+girar:'<path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/>',
+cuadricula:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>',
+linterna:'<path d="M8 3h8v4l-2 3v11h-4V10L8 7z"/><path d="M12 13v2"/>',
+centrar:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2"/>',
+bloquear:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+abierto:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.8"/>'
+};
+const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+const TOOLS=[['filtro','Filtros',1],['bloquear','Bloquear',1],['voltear','Voltear',0],['girar','Girar',0],['cuadricula','Rejilla',1],['centrar','Centrar',0],['linterna','Linterna',1]];
+$('#tools').innerHTML=TOOLS.map(([k,l,t])=>`<button id="t-${k}" data-t="${k}"${t?' aria-pressed="false"':''}>${ic(k==='bloquear'?'abierto':k)}<span>${l}</span></button>`).join('');
+
+/* Plantillas (dibujos de líneas originales) */
+const P=(x,d,fill)=>{const p=new Path2D(d);fill?x.fill(p):x.stroke(p)};
+const ring=(x,a,b,r)=>{x.beginPath();x.arc(a,b,r,0,Math.PI*2);x.stroke()};
+function mandala(x){x.translate(500,500);[40,60,120,330,430].forEach(r=>ring(x,0,0,r));
+ for(let i=0;i<8;i++){x.save();x.rotate(i*Math.PI/4);P(x,'M0 -60Q34 -90 0 -120Q-34 -90 0 -60');x.restore()}
+ for(let i=0;i<12;i++){x.save();x.rotate(i*Math.PI/6);P(x,'M0 -120C78 -170 78 -280 0 -330C-78 -280 -78 -170 0 -120');P(x,'M0 -155V-295');x.rotate(Math.PI/12);P(x,'M0 -330Q48 -382 0 -430Q-48 -382 0 -330');ring(x,0,-462,13);x.restore()}}
+function flor(x){x.save();x.translate(500,330);
+ for(let i=0;i<10;i++){x.save();x.rotate((i+.5)*Math.PI/5);x.beginPath();x.ellipse(0,-155,42,85,0,0,Math.PI*2);x.stroke();P(x,'M0 -100V-200');x.restore()}
+ ring(x,0,0,70);for(let i=0;i<6;i++)for(const[r,o]of[[24,0],[48,.5]]){const a=(i+o)*Math.PI/3;x.beginPath();x.arc(r*Math.cos(a),r*Math.sin(a),6,0,Math.PI*2);x.fill()}
+ x.restore();
+ P(x,'M500 575C470 700 530 820 500 965');P(x,'M497 760C570 690 660 690 735 640C690 735 600 780 497 760Z');P(x,'M497 760L670 676');P(x,'M510 860C440 800 350 800 270 760C320 850 420 885 510 860Z');P(x,'M510 860L330 786')}
+function gato(x){x.beginPath();x.ellipse(500,560,300,250,0,0,Math.PI*2);x.stroke();
+ P(x,'M252 425L262 165L425 322');P(x,'M748 425L738 165L575 322');P(x,'M292 352L298 248L370 320');P(x,'M708 352L702 248L630 320');
+ [390,610].forEach(c=>{x.beginPath();x.ellipse(c,540,40,52,0,0,Math.PI*2);x.stroke();x.beginPath();x.ellipse(c,545,13,34,0,0,Math.PI*2);x.fill()});
+ P(x,'M468 628H532L500 662Z',1);P(x,'M500 662Q500 702 458 706');P(x,'M500 662Q500 702 542 706');
+ P(x,'M410 648L150 600');P(x,'M410 672L140 690');P(x,'M590 648L850 600');P(x,'M590 672L860 690')}
+function tree(x,c,b,h){P(x,`M${c} ${b}V${b-h*.25}`);P(x,`M${c-h*.32} ${b-h*.25}L${c} ${b-h*.7}L${c+h*.32} ${b-h*.25}Z`);P(x,`M${c-h*.24} ${b-h*.55}L${c} ${b-h}L${c+h*.24} ${b-h*.55}`)}
+function montes(x){ring(x,720,250,78);
+ P(x,'M40 760L330 360L470 560L610 330L960 760');P(x,'M268 446L300 474L330 444L362 478L393 450');P(x,'M555 420L585 446L615 412L648 448L682 420');
+ P(x,'M30 760H970');P(x,'M430 760Q380 860 280 965');P(x,'M570 760Q620 860 720 965');
+ P(x,'M170 240q22 -22 44 0q22 -22 44 0');P(x,'M300 180q16 -16 32 0q16 -16 32 0');
+ tree(x,170,760,170);tree(x,860,760,150);tree(x,92,760,110)}
+const TPL=[{n:'Mandala',f:mandala},{n:'Flor',f:flor},{n:'Gatito',f:gato},{n:'Montañas',f:montes}];
+function drawTpl(t,size){const c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d');x.scale(size/1000,size/1000);x.lineWidth=7;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#1c1b20';x.fillStyle='#1c1b20';t.f(x);return c}
+$('#tpl').innerHTML=TPL.map((t,i)=>`<button data-i="${i}"><canvas width="300" height="300" aria-hidden="true"></canvas>${t.n}</button>`).join('');
+$$('#tpl canvas').forEach((c,i)=>c.getContext('2d').drawImage(drawTpl(TPL[i],300),0,0));
+
+/* Imágenes */
+function fitCanvas(img,w,h,max=1600){const k=Math.min(1,max/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c}
+const loadImg=url=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+async function fromFile(f){const url=URL.createObjectURL(f);try{const i=await loadImg(url);return fitCanvas(i,i.naturalWidth,i.naturalHeight)}finally{URL.revokeObjectURL(url)}}
+
+function renderRecent(){const list=store.get('recent',[]);const box=$('#rec');box.textContent='';
+ (Array.isArray(list)?list:[]).forEach((u,i)=>{if(typeof u!=='string'||!u.startsWith('data:image/'))return;const b=document.createElement('button');b.setAttribute('aria-label','Abrir foto reciente '+(i+1));const im=document.createElement('img');im.alt='';im.src=u;b.appendChild(im);
+  b.addEventListener('click',async()=>{try{const i2=await loadImg(u);open(fitCanvas(i2,i2.naturalWidth,i2.naturalHeight))}catch(e){toast('No se pudo abrir esa foto.')}});box.appendChild(b)});
+ $('#recSec').classList.toggle('hide',!box.children.length)}
+function addRecent(c){const k=Math.min(1,1200/Math.max(c.width,c.height));const t=document.createElement('canvas');t.width=Math.round(c.width*k);t.height=Math.round(c.height*k);const x=t.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,t.width,t.height);x.drawImage(c,0,0,t.width,t.height);
+ let url;try{url=t.toDataURL('image/jpeg',.8)}catch(e){return}
+ let list=store.get('recent',[]);if(!Array.isArray(list))list=[];list.unshift(url);list=list.slice(0,4);while(list.length&&!store.set('recent',list))list.pop();renderRecent()}
+
+/* Filtros */
+function bh(s,t,w,h,r){const k=1/(2*r+1);for(let y=0;y<h;y++){const o=y*w;let a=s[o]*(r+2);for(let i=1;i<r;i++)a+=s[o+Math.min(i,w-1)];for(let x=0;x<w;x++){a+=s[o+Math.min(x+r,w-1)]-s[o+Math.max(x-r-1,0)];t[o+x]=a*k}}}
+function bv(s,t,w,h,r){const k=1/(2*r+1);for(let x=0;x<w;x++){let a=s[x]*(r+2);for(let i=1;i<r;i++)a+=s[x+Math.min(i,h-1)*w];for(let y=0;y<h;y++){a+=s[x+Math.min(y+r,h-1)*w]-s[x+Math.max(y-r-1,0)*w];t[x+y*w]=a*k}}}
+function blur(a,w,h,r){const s=Float32Array.from(a),t=new Float32Array(a.length);for(let p=0;p<3;p++){bh(s,t,w,h,r);bv(t,s,w,h,r)}return s}
+const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+function paint(v,fn){const w=cv.width,h=cv.height,im=ctx.createImageData(w,h),d=im.data,[R,G,B]=hex(st.color);for(let i=0,j=0;j<v.length;i+=4,j++){const a=fn(v[j]);if(a>0){d[i]=R;d[i+1]=G;d[i+2]=B;d[i+3]=a}}ctx.putImageData(im,0,0)}
+function process(){if(!src)return;const w=src.width,h=src.height;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}ctx.clearRect(0,0,w,h);
+ if(st.filter==='foto'){ctx.drawImage(src,0,0);return}
+ try{
+  if(!cache.g){const f=document.createElement('canvas');f.width=w;f.height=h;const x=f.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(src,0,0);const d=x.getImageData(0,0,w,h).data,g=new Float32Array(w*h);for(let i=0,j=0;j<g.length;i+=4,j++)g[j]=.299*d[i]+.587*d[i+1]+.114*d[i+2];cache.g=g}
+  const g=cache.g;
+  if(st.filter==='boceto'){
+   if(!cache.b){const inv=new Float32Array(g.length);for(let i=0;i<g.length;i++)inv[i]=255-g[i];const b=blur(inv,w,h,Math.max(2,Math.round(Math.max(w,h)/150))),s=new Float32Array(g.length);for(let i=0;i<g.length;i++){const den=255-b[i];s[i]=255-(den<=0?255:Math.min(255,g[i]*255/den))}cache.b=s}
+   const gain=.8+st.detail/20;paint(cache.b,v=>{const a=v*gain;return a<14?0:Math.min(255,a)});
+  }else{
+   if(!cache.e){const b=blur(g,w,h,1),m=new Float32Array(g.length);for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x,gx=b[i-w+1]+2*b[i+1]+b[i+w+1]-b[i-w-1]-2*b[i-1]-b[i+w-1],gy=b[i+w-1]+2*b[i+w]+b[i+w+1]-b[i-w-1]-2*b[i-w]-b[i-w+1];m[i]=Math.hypot(gx,gy)}cache.e=m}
+   const t=150-st.detail*1.3;paint(cache.e,v=>v<=t?0:Math.min(255,(v-t)*3));
+  }
+ }catch(e){st.filter='foto';ctx.drawImage(src,0,0);syncUI();toast('Este filtro no está disponible para esta imagen.')}}
+function run(){const need=(st.filter==='boceto'&&!cache.b)||(st.filter==='contorno'&&!cache.e);if(need){busy.classList.remove('hide');setTimeout(()=>{process();busy.classList.add('hide')},40)}else process()}
+let raf=0;const runSoon=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;run()})};
+
+/* Vista y gestos */
+function apply(){layer.style.width=st.w+'px';layer.style.height=st.h+'px';layer.style.transform=`translate(${st.x-st.w/2}px,${st.y-st.h/2}px) rotate(${st.r}rad) scale(${st.s*st.fx},${st.s})`;cv.style.opacity=st.op[st.mode];
+ grid.classList.toggle('hide',!st.grid);if(st.grid){const c=st.w/6,lw=Math.max(.6,1.6/st.s),col='rgba(255,74,61,.9)';grid.style.backgroundSize=`${c}px ${c}px`;grid.style.backgroundImage=`linear-gradient(to right,${col} ${lw}px,transparent ${lw}px),linear-gradient(to bottom,${col} ${lw}px,transparent ${lw}px)`;grid.style.boxShadow=`inset 0 0 0 ${lw}px ${col}`}}
+function fit(){if(!src)return;const W=innerWidth,H=innerHeight,top=76,bot=200,ah=Math.max(160,(H-top-bot)*.94),k=Math.min(W*.9/src.width,ah/src.height);st.w=src.width*k;st.h=src.height*k;st.x=W/2;st.y=top+(H-top-bot)/2;st.s=1;st.r=0;apply()}
+const pts=new Map();
+const snap=()=>{const a=[...pts.values()];if(a.length===1)return{n:1,x:a[0].x,y:a[0].y};if(a.length<2)return null;const[p,q]=a;return{n:2,x:(p.x+q.x)/2,y:(p.y+q.y)/2,d:Math.hypot(q.x-p.x,q.y-p.y)||1,a:Math.atan2(q.y-p.y,q.x-p.x)}};
+stage.addEventListener('pointerdown',e=>{if(st.lock)return;try{stage.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,{x:e.clientX,y:e.clientY})});
+stage.addEventListener('pointermove',e=>{if(st.lock||!pts.has(e.pointerId))return;const p=snap();pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const c=snap();if(!p||!c||p.n!==c.n)return;
+ if(c.n===1){st.x+=c.x-p.x;st.y+=c.y-p.y}else{let da=c.a-p.a;if(da>Math.PI)da-=2*Math.PI;if(da<-Math.PI)da+=2*Math.PI;const ns=clamp(st.s*c.d/p.d,.1,15),k=ns/st.s,vx=st.x-p.x,vy=st.y-p.y,co=Math.cos(da),si=Math.sin(da);st.x=c.x+k*(vx*co-vy*si);st.y=c.y+k*(vx*si+vy*co);st.s=ns;st.r+=da}apply()});
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>stage.addEventListener(ev,e=>pts.delete(e.pointerId)));
+stage.addEventListener('wheel',e=>{e.preventDefault();if(st.lock)return;const ns=clamp(st.s*Math.exp(-e.deltaY/500),.1,15),k=ns/st.s;st.x=e.clientX+(st.x-e.clientX)*k;st.y=e.clientY+(st.y-e.clientY)*k;st.s=ns;apply()},{passive:false});
+document.addEventListener('gesturestart',e=>{if(!trace.classList.contains('hide'))e.preventDefault()});
+
+/* Cámara */
+const track=()=>stream&&stream.getVideoTracks()[0];
+const torchOK=()=>{const t=track();try{return!!(t&&t.getCapabilities&&t.getCapabilities().torch)}catch(e){return false}};
+async function startCam(){if(stream)return true;try{stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});vid.srcObject=stream;try{await vid.play()}catch(e){}torch=false;syncUI();return true}
+ catch(e){stream=null;toast(e&&e.name==='NotAllowedError'?'Permite el acceso a la cámara en tu navegador para usar este modo.':'No se pudo abrir la cámara.');return false}}
+function stopCam(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;vid.srcObject=null;torch=false}
+async function toggleTorch(){const t=track();if(!t)return;try{await t.applyConstraints({advanced:[{torch:!torch}]});torch=!torch}catch(e){toast('Tu navegador no permite encender la linterna.')}syncUI()}
+async function setMode(m){if(m==='cam'&&!camOK)m='paper';st.mode=m;trace.dataset.mode=m;syncUI();apply();
+ if(m==='cam'){const ok=await startCam();if(!ok&&st.mode==='cam'){st.mode='paper';trace.dataset.mode='paper';syncUI();apply();showTip()}}else stopCam()}
+async function keepAwake(){try{if('wakeLock'in navigator&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null})}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||trace.classList.contains('hide'))return;keepAwake();if(st.mode==='cam'){const t=track();if(!t||t.readyState==='ended'){stream=null;startCam()}}});
+
+/* Interfaz */
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(tt);tt=setTimeout(()=>t.classList.add('hide'),3400)}
+function showTip(){$('#tipt').textContent=st.mode==='cam'?'Apoya el celular sobre un vaso a unos 25 cm de la hoja, con la cámara hacia abajo. Acomoda la imagen con los dedos, toca Bloquear y dibuja mirando la pantalla.':'Sube el brillo al máximo, acomoda la imagen y toca Ocultar para dejarla fija. Luego pon una hoja delgada sobre la pantalla y repasa las líneas.';$('#tip').classList.remove('hide')}
+function syncUI(){
+ $$('#modes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===st.mode)));
+ const op=$('#op');op.value=Math.round(st.op[st.mode]*100);$('#opv').textContent=op.value+'%';
+ $$('#fseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===st.filter)));
+ $('#det').value=st.detail;$('#detrow').classList.toggle('hide',st.filter==='foto');$('#colrow').classList.toggle('hide',st.filter==='foto');
+ $$('#colrow .sw').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===st.color)));
+ const p=(k,v)=>$('#t-'+k).setAttribute('aria-pressed',String(v));
+ p('filtro',!$('#fpanel').classList.contains('hide'));p('cuadricula',st.grid);p('linterna',torch);p('bloquear',st.lock);
+ $('#t-linterna').classList.toggle('hide',!(st.mode==='cam'&&torchOK()));
+ $('#t-bloquear').innerHTML=ic(st.lock?'bloquear':'abierto')+`<span>${st.lock?'Bloqueada':'Bloquear'}</span>`;
+ stage.classList.toggle('locked',st.lock)}
+function open(c){src=c;cache={};st.filter='foto';st.fx=1;st.lock=false;$('#fpanel').classList.add('hide');
+ home.classList.add('hide');trace.classList.remove('hide','clean');document.body.style.overflow='hidden';
+ process();fit();setMode(st.mode);keepAwake();showTip()}
+function goHome(){stopCam();trace.classList.add('hide');trace.classList.remove('clean');home.classList.remove('hide');document.body.style.overflow='';if(wake){wake.release().catch(()=>{});wake=null}}
+
+$('#file').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;try{const c=await fromFile(f);addRecent(c);open(c)}catch(err){toast('No se pudo abrir esa imagen. Prueba con una foto JPG o PNG.')}});
+$('#pick').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#file').click()}});
+$('#seeTpl').addEventListener('click',()=>$('#tplSec').scrollIntoView({behavior:'smooth'}));
+$('#tpl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(drawTpl(TPL[+b.dataset.i],1400))});
+$('#clearRec').addEventListener('click',()=>{store.set('recent',[]);renderRecent()});
+$('#back').addEventListener('click',goHome);
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.m!==st.mode){setMode(b.dataset.m);showTip()}});
+$('#tipx').addEventListener('click',()=>$('#tip').classList.add('hide'));
+$('#hideui').addEventListener('click',()=>{st.lock=true;syncUI();trace.classList.add('clean')});
+$('#op').addEventListener('input',e=>{st.op[st.mode]=e.target.value/100;$('#opv').textContent=e.target.value+'%';apply()});
+$('#op').addEventListener('change',savePref);
+$('#fseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.filter=b.dataset.f;syncUI();run()});
+$('#det').addEventListener('input',e=>{st.detail=+e.target.value;runSoon()});
+$('#det').addEventListener('change',savePref);
+$('#colrow').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;st.color=b.dataset.c;savePref();syncUI();run()});
+$('#tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;
+ if(t==='filtro')$('#fpanel').classList.toggle('hide');
+ else if(t==='voltear'){st.fx*=-1;apply()}
+ else if(t==='girar'){st.r+=Math.PI/2;apply()}
+ else if(t==='cuadricula'){st.grid=!st.grid;apply()}
+ else if(t==='linterna')toggleTorch();
+ else if(t==='centrar')fit();
+ else if(t==='bloquear')st.lock=!st.lock;
+ syncUI()});
+const su=$('#showui');let ht;
+su.addEventListener('pointerdown',e=>{e.preventDefault();su.classList.add('hold');clearTimeout(ht);ht=setTimeout(()=>{su.classList.remove('hold');trace.classList.remove('clean')},650)});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>su.addEventListener(ev,()=>{clearTimeout(ht);su.classList.remove('hold')}));
+su.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();trace.classList.remove('clean')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&trace.classList.contains('clean'))trace.classList.remove('clean')});
+
+if(camOK){$('#paperOnly').classList.add('hide')}else{$('#modes').classList.add('hide');$('#paperOnly').classList.remove('hide');$('#camnote').classList.remove('hide')}
+trace.dataset.mode=st.mode;renderRecent();syncUI();
+}
+</script>
+</body>
+</html>
